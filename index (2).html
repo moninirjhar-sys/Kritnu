@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Dheer!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=Pacifico&family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #4c1d95, #c084fc);
+            min-height: 100vh;
+        }
+        #decoration-layer, #message-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .decoration-item {
+            position: absolute;
+            animation: float 10s ease-in-out infinite;
+            font-size: 3rem;
+            user-select: none;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .banner-heading {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            padding: 2rem;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .light-bulb {
+            position: absolute;
+            top: -10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; box-shadow: 0 0 10px currentColor; }
+            50% { opacity: 0.5; box-shadow: 0 0 5px currentColor; }
+        }
+        
+        /* === Cake Section Styles === */
+        .cake-wrapper {
+            height: 400px;
+        }
+        .flame {
+            animation: flame-flicker 0.5s infinite;
+            transform-origin: bottom center;
+        }
+        @keyframes flame-flicker {
+            0% { transform: scaleY(1) rotate(-2deg); }
+            50% { transform: scaleY(1.05) rotate(2deg); }
+            100% { transform: scaleY(1) rotate(-2deg); }
+        }
+        .smoke-puff {
+            animation: puff-out 1.5s ease-out forwards;
+            transform-origin: bottom center;
+        }
+        @keyframes puff-out {
+            0% { transform: scale(0.1); opacity: 0.7; }
+            100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
+        }
+
+        .memory-lane { scrollbar-width: thin; scrollbar-color: #ec4899 #f3e8ff; }
+        .memory-lane::-webkit-scrollbar { height: 8px; }
+        .memory-lane::-webkit-scrollbar-track { background: #f3e8ff; }
+        .memory-lane::-webkit-scrollbar-thumb { background-color: #ec4899; border-radius: 10px; border: 2px solid #f3e8ff; }
+        
+        .confetti-container, .emoji-rain-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            opacity: 0;
+            background-color: #ec4899; /* Fallback color */
+            animation: confetti-fall 4s ease-out forwards;
+        }
+        .confetti-piece.circle { width: 10px; height: 10px; border-radius: 50%; }
+        .confetti-piece.square { width: 10px; height: 10px; }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-10vh) rotate3d(1, 0.5, 0, 0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate3d(1, 0.5, 0, 1080deg); opacity: 0; }
+        }
+        
+        .emoji-rain-piece {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            animation: emoji-fall 5s ease-in forwards;
+        }
+         @keyframes emoji-fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        .pop-button { animation: pop 1.5s ease-in-out infinite; }
+        @keyframes pop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .twinkle-star {
+            position: absolute;
+            color: white;
+            opacity: 0.7;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Guestbook, Photobooth & Drawing Pad Styles */
+        .guestbook-section {
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            opacity: 0;
+            transform: translateY(50px);
+            visibility: hidden;
+        }
+        .guestbook-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+        .drawing-canvas {
+            border: 2px dashed #9ca3af;
+            cursor: crosshair;
+            background-color: #f9fafb;
+            touch-action: none; /* Prevents scrolling on canvas on mobile */
+        }
+        .saved-signature-image {
+            border: 2px solid #4ade80;
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <!-- Decoration Layer -->
+        <div id="decoration-layer">
+            <div class="decoration-item" style="top: 10%; left: 5%; animation-delay: 0s; color: #ff007f;">🎈</div>
+            <div class="decoration-item" style="top: 25%; right: 10%; font-size: 4rem; animation-delay: 1.5s; color: #ffeb3b;">🎈</div>
+            <div class="decoration-item" style="bottom: 15%; left: 15%; animation-delay: 3s; color: #6366f1;">🎈</div>
+            <div class="decoration-item" style="top: 50%; left: 2%; font-size: 2.5rem; animation-delay: 0.8s; color: #10b981;">🎈</div>
+            <div class="decoration-item" style="bottom: 5%; right: 30%; animation-delay: 2.2s; color: #ff7e5f;">🎈</div>
+            <div class="decoration-item" style="top: 20%; left: 30%; font-size: 3.5rem; opacity: 0.9; animation-delay: 1.0s; color: #ef4444;">🎁</div>
+            <div class="decoration-item" style="bottom: 10%; left: 45%; font-size: 3rem; opacity: 0.9; animation-delay: 2.5s; color: #f59e0b;">🎁</div>
+            <div class="decoration-item" style="top: 60%; right: 20%; font-size: 4.5rem; opacity: 0.9; animation-delay: 4.0s; color: #3b82f6;">🎁</div>
+            <div class="decoration-item" style="top: 5%; right: 40%; width: 32px; height: 32px; opacity: 0.8; animation-delay: 0.5s;">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="10" r="6" fill="#FFFFFF"/><rect x="8" y="15" width="8" height="6" rx="3" fill="#FFFFFF"/><path d="M10 5 L8 8 L10 8 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.5"/><path d="M14 5 L16 8 L14 8 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.5"/></svg>
+            </div>
+            <div class="decoration-item" style="bottom: 30%; right: 5%; width: 40px; height: 40px; opacity: 0.8; animation-delay: 1.8s;">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="10" r="6" fill="#FFFFFF"/><rect x="8" y="15" width="8" height="6" rx="3" fill="#FFFFFF"/><path d="M10 5 L8 8 L10 8 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.5"/><path d="M14 5 L16 8 L14 8 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.5"/></svg>
+            </div>
+            <div class="decoration-item" style="top: 70%; left: 40%; width: 24px; height: 24px; opacity: 0.8; animation-delay: 3.5s;">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="10" r="6" fill="#FFFFFF"/><rect x="8" y="15" width="8" height="6" rx="3" fill="#FFFFFF"/><path d="M10 5 L8 8 L10 8 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.5"/><path d="M14 5 L16 8 L14 8 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.5"/></svg>
+            </div>
+            <div class="decoration-item" style="top: 85%; right: 50%; width: 35px; height: 35px; opacity: 0.8; animation-delay: 4.5s;">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="10" r="6" fill="#FFFFFF"/><rect x="8" y="15" width="8" height="6" rx="3" fill="#FFFFFF"/><path d="M10 5 L8 8 L10 8 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.5"/><path d="M14 5 L16 8 L14 8 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.5"/></svg>
+            </div>
+            <div class="decoration-item" style="top: 15%; left: 25%; width: 28px; height: 28px; opacity: 0.7; animation-delay: 5.2s;">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="10" r="6" fill="#FFFFFF"/><rect x="8" y="15" width="8" height="6" rx="3" fill="#FFFFFF"/><path d="M10 5 L8 8 L10 8 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.5"/><path d="M14 5 L16 8 L14 8 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.5"/></svg>
+            </div>
+            <div class="decoration-item" style="bottom: 20%; left: 80%; width: 48px; height: 48px; opacity: 0.9; animation-delay: 6.0s;">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="10" r="6" fill="#FFFFFF"/><rect x="8" y="15" width="8" height="6" rx="3" fill="#FFFFFF"/><path d="M10 5 L8 8 L10 8 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.5"/><path d="M14 5 L16 8 L14 8 Z" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.5"/></svg>
+            </div>
+        </div>
+
+        <!-- Containers for effects -->
+        <div id="confetti-container" class="confetti-container"></div>
+        <div id="emoji-rain-container" class="emoji-rain-container"></div>
+
+        <!-- Main Celebration Page -->
+        <div id="celebration-page" class="p-4 md:p-8 relative z-10">
+            <!-- Header -->
+            <div class="banner-heading text-center mb-12 mx-auto max-w-4xl">
+                <div class="twinkle-star text-2xl" style="top: 15%; left: 10%; animation-delay: 0s;">✨</div>
+                <div class="twinkle-star text-lg" style="top: 25%; right: 15%; animation-delay: 0.5s;">✦</div>
+                <div class="twinkle-star text-xl" style="bottom: 20%; left: 20%; animation-delay: 1s;">✧</div>
+                <div class="twinkle-star text-2xl" style="bottom: 30%; right: 10%; animation-delay: 1.5s;">✨</div>
+                <div class="absolute inset-0 flex justify-between px-2">
+                    <div class="light-bulb" style="left: 5%; background-color: #ff007f;"></div>
+                    <div class="light-bulb" style="left: 20%; background-color: #ffeb3b; animation-delay: 0.3s;"></div>
+                    <div class="light-bulb" style="right: 20%; background-color: #ff007f; animation-delay: 0.6s;"></div>
+                    <div class="light-bulb" style="right: 5%; background-color: #ffeb3b; animation-delay: 0.9s;"></div>
+                </div>
+                <h1 style="font-family: 'Pacifico', cursive;" class="text-4xl md:text-7xl font-extrabold text-yellow-100 tracking-wide mb-1 flex flex-wrap justify-center items-center gap-4">
+                    <span class="inline-block transform rotate-12 hover:rotate-0 transition duration-300">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="9" width="18" height="12" rx="2" fill="#EF4444"/><rect x="2" y="7" width="20" height="4" rx="1" fill="#FFD700"/><rect x="11" y="7" width="2" height="14" fill="#FFFFFF"/><path d="M12 7 L16 4 L14 7 Z" fill="#FFFFFF"/><path d="M12 7 L8 4 L10 7 Z" fill="#FFFFFF"/></svg>
+                    </span>
+                    <span class="text-white drop-shadow-lg">Happy Dheer Day!!</span>
+                    <span class="inline-block">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="10" r="6" fill="#FFFFFF"/><rect x="8" y="15" width="8" height="6" rx="3" fill="#FFFFFF"/><path d="M10 5 L8 8 L10 8 Z" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/><path d="M14 5 L16 8 L14 8 Z" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/><circle cx="10" cy="10" r="1" fill="#000000"/><circle cx="14" cy="10" r="1" fill="#000000"/><circle cx="9" cy="12" r="0.5" fill="#FF69B4"/><circle cx="15" cy="12" r="0.5" fill="#FF69B4"/><line x1="9" y1="11" x2="6" y2="10.5" stroke="#000000" stroke-width="0.5"/><line x1="15" y1="11" x2="18" y2="10.5" stroke="#000000" stroke-width="0.5"/></svg>
+                    </span>
+                </h1>
+                <p class="text-sm md:text-base font-bold text-purple-900 mt-[-10px] mb-2 drop-shadow-sm">Lets go !!!</p>
+            </div>
+
+            <!-- Cake Section -->
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-purple-700 mb-2">Let's Celebrate!</h2>
+                <div class="relative cake-wrapper max-w-lg mx-auto">
+                    <svg id="cake-svg-container" viewBox="0 0 300 300" class="w-full h-full">
+                        <!-- SVG content will be injected by JS -->
+                    </svg>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto mt-4">
+                    <button id="light-candle-btn" class="px-6 py-3 font-bold bg-yellow-500 hover:bg-yellow-600 text-purple-800 rounded-full shadow-lg transition duration-300">🕯️ Light The Candle</button>
+                    <button id="blow-candle-btn" class="px-6 py-3 font-bold bg-pink-500 hover:bg-pink-600 text-white rounded-full shadow-lg transition duration-300">💨 Blow The Candle</button>
+                    <button id="cut-cake-btn" class="px-6 py-3 font-bold bg-teal-500 hover:bg-teal-600 text-white rounded-full shadow-lg transition duration-300">🍰 Cut The Cake</button>
+                    <button id="make-wish-btn" class="px-6 py-3 font-bold bg-indigo-500 hover:bg-indigo-600 text-white rounded-full shadow-lg transition duration-300">🙏 Make A Wish</button>
+                </div>
+                <div id="wish-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-40 flex items-center justify-center p-4">
+                    <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-md w-full border-4 border-indigo-500">
+                        <h3 style="font-family: 'Pacifico', cursive" class="text-4xl text-indigo-600 mb-4">Shhh... Magic Time!</h3>
+                        <p class="text-xl text-gray-700 mb-6 font-semibold"><strong>Close Your Eyes and Make A Wish.</strong> Believe in the power of your dreams.</p>
+                        <button id="wish-made-btn" class="w-full py-3 bg-indigo-500 text-white font-bold rounded-lg hover:bg-indigo-600 transition">Okay, Wish Made! ✨</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Special Message Button -->
+            <div class="text-center mb-16">
+                <button id="message-toggle-button" class="pop-button bg-red-600 text-white font-extrabold text-2xl px-12 py-5 rounded-full shadow-2xl transition duration-300 hover:scale-105 hover:bg-red-700 tracking-wider">
+                    🎁 Click for a Special Message! 💖
+                </button>
+            </div>
+            
+            <!-- Games Section -->
+            <div class="max-w-6xl mx-auto mb-16 p-8 bg-purple-100 rounded-3xl shadow-xl border-4 border-purple-300">
+                <h2 style="font-family: 'Pacifico', cursive;" class="text-3xl font-extrabold text-purple-700 mb-8 text-center">Fun Special Tasks</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Oracle Card -->
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-lg border-b-4 border-yellow-500">
+                        <h3 class="text-2xl font-bold text-yellow-600 mb-4 flex items-center"><span class="mr-2">🔮</span> Birthday Oracle</h3>
+                        <p class="text-gray-600 mb-4 text-sm">Ask the Oracle for a personalized reading about Dheer's destiny or future plans!</p>
+                        <div id="oracle-display" class="mb-4 p-3 rounded-lg text-sm italic min-h-[70px] flex items-center justify-center border border-yellow-200 text-center">Click the button to reveal Dheer's special Oracle prophecy...</div>
+                        <button id="oracle-button" class="w-full py-2 font-bold bg-yellow-500 hover:bg-yellow-600 text-purple-800 rounded-full transition duration-300 shadow-md">Ask the Oracle</button>
+                    </div>
+                    <!-- Analyst Card -->
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-lg border-b-4 border-pink-500">
+                        <h3 class="text-2xl font-bold text-pink-600 mb-2 flex items-center"><span class="mr-2">💖</span> Friendship Analyst</h3>
+                        <p class="text-gray-600 mb-4 text-sm">Analyze the strength and future of your extraordinary bond!</p>
+                        <div id="analyst-display" class="mb-4 p-3 rounded-lg text-sm italic min-h-[70px] flex flex-col items-center justify-center border border-pink-200 text-center">Click the button for your friendship percentage and future fortune...</div>
+                        <button id="analyst-button" class="w-full py-2 font-bold bg-pink-500 hover:bg-pink-600 text-white rounded-full transition duration-300 shadow-md">Analyze Friendship</button>
+                    </div>
+                    <!-- Quiz Card -->
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-lg border-b-4 border-indigo-500">
+                        <h3 class="text-2xl font-bold text-indigo-600 mb-4 flex items-center"><span class="mr-2">🧠</span> Remember When? Quiz</h3>
+                        <p class="text-gray-600 mb-4 text-sm">How well does Dheer remember the details of your friendship?</p>
+                        <div id="quiz-card-content">
+                            <!-- Quiz content will be injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory Lane -->
+            <div class="max-w-7xl mx-auto mb-16">
+                <h2 class="text-3xl font-extrabold text-purple-700 mb-4 text-center">📸 Memory Lane</h2>
+                <p class="text-xl text-gray-600 mb-6 text-center italic font-medium">Captured rarely, remembered always — the moments that made our bond special.</p>
+                <div id="memory-lane-gallery" class="memory-lane flex space-x-6 p-4 bg-white rounded-3xl shadow-2xl border-4 border-pink-300 overflow-x-auto">
+                    <!-- Images will be injected by JS -->
+                </div>
+            </div>
+            
+            <!-- Surprise Button -->
+            <div class="text-center mb-16">
+                <button id="surprise-button" class="bg-purple-600 text-white font-extrabold text-3xl px-16 py-6 rounded-full shadow-2xl transition duration-300 transform hover:scale-110 hover:bg-purple-700 tracking-widest border-4 border-pink-400">
+                    ✨ SURPRISE ✨
+                </button>
+            </div>
+            
+            <!-- Guestbook & Photo Booth Section -->
+            <div id="guestbook-section" class="guestbook-section max-w-6xl mx-auto mb-16 p-8 bg-white rounded-3xl shadow-xl border-4 border-pink-300">
+                <h2 style="font-family: 'Pacifico', cursive" class="text-3xl font-extrabold text-purple-700 mb-8 text-center">Leave Your Mark...</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <!-- Left Column: Guestbook -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-pink-600 mb-4">The Guestbook</h3>
+                        <div id="guestbook-display">
+                            <form id="guestbook-form">
+                                <textarea id="guestbook-textarea" class="w-full h-32 p-3 border border-gray-300 rounded-lg text-lg" placeholder="Write a thank you or a fun memory back..."></textarea>
+                                <button type="submit" class="mt-4 w-full py-2 font-bold bg-pink-500 hover:bg-pink-600 text-white rounded-full transition duration-300 shadow-md">Save Message</button>
+                            </form>
+                        </div>
+                        <p class="text-2xl font-extrabold text-gray-700 mt-4 text-center p-6 bg-yellow-100 border-2 border-yellow-400 rounded-xl shadow-md">Disclaimer:- Hey Again! Pls take a screenshot of this section and share with me ✌️ as I also don't trust my code, a bit ! HASNE KI ZRURAT NAHI HAI !! 😠❤️</p>
+                    </div>
+                    <!-- Right Column: Interactive Elements -->
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-bold text-indigo-600 mb-4">Photo Booth</h3>
+                            <div id="photobooth-container" class="bg-indigo-100 p-4 rounded-lg border border-indigo-200">
+                                <!-- Photo Booth content will be injected by JS -->
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-green-600 mb-4">Your Happy Signature 😊✨</h3>
+                            <div id="drawing-pad-container" class="bg-green-100 p-4 rounded-lg border border-green-200">
+                                <!-- Drawing Pad content will be injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-12 mb-8">
+                <p class="text-lg text-gray-500 font-semibold">Made with excitement using IT skills by your kritnu...Your Welcome in advance.</p>
+            </div>
+        </div>
+
+        <!-- Special Message Page (hidden by default) -->
+        <div id="message-page" class="hidden min-h-screen p-4 md:p-8 flex-col items-center justify-center text-center relative overflow-hidden" style="background: linear-gradient(135deg, #fffafa 0%, #ffe4e1 100%);">
+            <div class="max-w-4xl mx-auto p-8 md:p-16 bg-white rounded-3xl shadow-2xl border-8 border-dashed border-red-400 z-10">
+                <h1 style="font-family: 'Pacifico', cursive;" class="text-5xl md:text-8xl text-red-600 mb-6 flex justify-center items-center gap-4">
+                    <span class="text-yellow-500">✨</span> Janamdin ki Badhaiyaan <span class="text-pink-500">💖</span>
+                </h1>
+                <p class="text-3xl font-extrabold text-red-600 mb-8 tracking-wider">7th October</p>
+                <p class="text-2xl md:text-3xl text-gray-700 leading-normal font-extrabold mb-8 text-left">
+                    Some bonds aren’t perfect — they argue, they drift, they test patience — but they still end up meaning more than we ever expected. <br/><br/> Ours has been just like that — a mix of laughter, fights, and those countless moments that somehow always pulled us back together. And thats how a best friendship is! You’ve been someone who could make me smile right after making me mad, who could challenge me and still understand me in your own quiet way. <br/><br/> We’ve had ups and downs, words left unsaid, and times where things felt different… but none of that erases what was real between us. I still remember the good parts — the teamwork, the shared moments, and how, no matter what, we never really gave up on being there for each other. And that’s something I’ll always be grateful for. <br/><br/> So, on your birthday, I just want to say — let’s forget what hurt, and hold onto what mattered. Because you truly were, and still are, one of the most genuine people I’ve known. May Kanha Ji bless you with peace, light, and all the happiness your heart can hold. <br/><br/> Keep being the grounded, kind, and good-hearted person you’ve always been — the one who quietly makes a difference without even trying. You deserve every good thing coming your way. <br/><br/> Happy birthday once again, Dheer — and thank you, for being a part of my story.
+                </p>
+                <p class="text-xl md:text-2xl text-red-500 italic mt-8 pt-4 border-t-2 border-dashed border-pink-300 text-left">
+                    <strong>P.S.:</strong> Helloww Dheer..ik itna sb hone ke baad me doing this would feel awkward to you pr i dont want you to think any futile things on your day. so yeah this was my initiative, im not a kind of person who just forgets about the importance of relation just because of petty things i accept ki i become adamant and mujhe ekdum se cheezein grasp nhi hoti but i do regret afterwards.. .ik whatever has happened wasn't so relevant and necesaary between us pr jo hota h ache ke liye hota h, so lets forget those incidents and yeah move forward and be good friends.
+                </p>
+                <p style="font-family: 'Pacifico', cursive;" class="text-6xl text-purple-700 mb-12 mt-8">Happy Birthday!</p>
+                <p class="text-xl text-red-500 font-bold mt-4 text-right w-full">– Kritnu 🌷</p>
+                <button id="back-button" class="mt-8 bg-indigo-500 text-white font-bold text-xl px-8 py-4 rounded-xl shadow-xl transition duration-300 hover:scale-105 hover:bg-indigo-600">
+                    ⬅️ Back to Celebration
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DATA CONSTANTS ---
+            const ORACLE_READINGS = [
+                "The stars suggest a future built on deep curiosity and moral strength. Your unique gift is seeing the truth clearly when others are distracted. This year, your greatest growth will come from embracing quiet kindness, as it will yield monumental results. The Oracle advises: *Trust your intuition; it is your compass.*",
+                "As a Libra, your destiny is linked to harmony and justice. You are becoming a pillar of support and fairness in your professional life. This birthday is charged with transformation; obstacles will simply become stepping stones to greater wisdom. The Oracle advises: *Let go of past grudges and watch new opportunities bloom.*",
+                "The Oracle sees a path filled with unexpected joy and profound connection. You possess a resilience that is often overlooked. This year, your passion for learning will unlock a crucial next step in your life's journey. The Oracle advises: *Do not overthink every decision; some paths are meant to be walked with faith.*",
+            ];
+            const FRIENDSHIP_FORTUNES = [
+                "This bond is **destined for longevity**. You two will look back years from now and laugh at the small stuff. Expect a shared successful project soon.",
+                "Your friendship score is **excellent**! The Analyst sees you two moving past small differences to achieve significant shared goals this year.",
+                "The foundation is **unshakeable**. Your best friend is your greatest asset. Prepare for an unforgettable, spontaneous adventure together!",
+                "A **rare and powerful connection**. You share a unique wavelength that transcends distance and time. May your laughter always echo in the halls of fate.",
+            ];
+            const QUIZ_QUESTIONS = [
+                { question: "What's the one thing Kritnu always warned Dheer about?", options: ["Overworking", "Eating too much pizza", "Overthinking", "Not studying enough"], answer: "Overthinking" },
+                { question: "In every fight of yours with Kritnu, who caused it and who was wrong?", options: ["Dheer only 😅", "Dheer only 😬", "Dheer only 🤭", "Dheer only 🙈"], answer: "Dheer only 🙈" },
+                { question: "What’s Dheer’s secret talent?", options: ["Remembering random facts 🧠", "Picking Fights 😏", "Making people laugh 😂", "Winning at games 🎮"], answer: "Picking Fights 😏" },
+                { question: "Which “rare memory” would Dheer probably smile about the most?", answer: "The time Dheer successfully helped Kritnu out of a tricky situation, proving he's secretly the smart one." }
+            ];
+            const MEMORY_IMAGES = [
+                { src: "https://i.ibb.co/rf7jhVqy/20250130-084810-352.jpg", alt: "A cherished memory" },
+                { src: "https://i.ibb.co/BKcpB2v9/Photo-4929745.png", alt: "A fun moment" },
+                { src: "https://i.ibb.co/hF4vc8cm/Whats-App-Image-2025-10-04-at-15-57-43.jpg", alt: "A great memory" },
+                { src: "https://i.ibb.co/Lz7hMQbp/Whats-App-Image-2025-10-04-at-15-56-24.jpg", alt: "A special day with friends" },
+                { src: "https://i.ibb.co/cSF20fSH/Whats-App-Image-2025-10-04-at-15-58-00.jpg", alt: "A fantastic memory" },
+                { src: "https://i.ibb.co/wZ1jkpKn/Photo-1720719.png", alt: "A cherished memory" },
+                { src: "https://i.ibb.co/DP3K0Xbk/Photo-2244948.png", alt: "A wonderful final memory" }
+            ];
+
+            // --- DOM ELEMENTS ---
+            const celebrationPage = document.getElementById('celebration-page');
+            const messagePage = document.getElementById('message-page');
+            const messageToggleButton = document.getElementById('message-toggle-button');
+            const backButton = document.getElementById('back-button');
+            const surpriseButton = document.getElementById('surprise-button');
+            const confettiContainer = document.getElementById('confetti-container');
+            const emojiRainContainer = document.getElementById('emoji-rain-container');
+            const guestbookSection = document.getElementById('guestbook-section');
+
+            // --- PAGE TOGGLE LOGIC ---
+            const toggleMessagePage = (show) => {
+                celebrationPage.style.display = show ? 'none' : 'block';
+                messagePage.style.display = show ? 'flex' : 'none';
+                window.scrollTo(0, 0);
+            };
+            messageToggleButton.addEventListener('click', () => toggleMessagePage(true));
+            backButton.addEventListener('click', () => toggleMessagePage(false));
+
+            // --- EFFECTS LOGIC ---
+            const triggerConfetti = (count = 250) => {
+                const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722'];
+                const shapes = ['rectangle', 'circle', 'square'];
+                let piecesHTML = '';
+                for (let i = 0; i < count; i++) {
+                    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const left = Math.random() * 100;
+                    const delay = Math.random() * -2;
+                    const duration = Math.random() * 2 + 2;
+                    const scale = Math.random() * 1.5 + 0.5;
+                    const shapeClass = shape === 'rectangle' ? '' : shape;
+                    piecesHTML += `<div class="confetti-piece ${shapeClass}" style="background-color: ${color}; left: ${left}vw; animation-delay: ${delay}s; animation-duration: ${duration}s; transform: scale(${scale});"></div>`;
+                }
+                confettiContainer.innerHTML = piecesHTML;
+                setTimeout(() => confettiContainer.innerHTML = '', 4000);
+            };
+
+            const triggerEmojiRain = () => {
+                const emojis = ['🎉', '🎂', '🥳', '🎁', '💖'];
+                let piecesHTML = '';
+                for (let i = 0; i < 50; i++) {
+                    const left = Math.random() * 100;
+                    const delay = Math.random() * -2;
+                    const duration = Math.random() * 2 + 3;
+                    const scale = Math.random() * 1 + 0.8;
+                    const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                    piecesHTML += `<div class="emoji-rain-piece" style="left: ${left}vw; animation-delay: ${delay}s; animation-duration: ${duration}s; transform: scale(${scale});">${emoji}</div>`;
+                }
+                emojiRainContainer.innerHTML = piecesHTML;
+                setTimeout(() => emojiRainContainer.innerHTML = '', 5000);
+            };
+            
+            surpriseButton.addEventListener('click', () => {
+                triggerConfetti(500);
+                triggerEmojiRain();
+            });
+
+            // --- CAKE LOGIC ---
+            const cakeSVGContainer = document.getElementById('cake-svg-container');
+            const lightCandleBtn = document.getElementById('light-candle-btn');
+            const blowCandleBtn = document.getElementById('blow-candle-btn');
+            const cutCakeBtn = document.getElementById('cut-cake-btn');
+            const makeWishBtn = document.getElementById('make-wish-btn');
+            const wishModal = document.getElementById('wish-modal');
+            const wishMadeBtn = document.getElementById('wish-made-btn');
+
+            let isLit = false;
+            let isCut = false;
+            let showSmoke = [false, false, false];
+
+            const renderCake = () => {
+                const candlePositions = [{x: 130, y: 55}, {x: 150, y: 55}, {x: 170, y: 55}];
+                const candlesHTML = candlePositions.map((pos, i) => `
+                    <g transform="translate(${pos.x}, ${pos.y})">
+                        <rect x="-4" y="0" width="8" height="30" fill="#F5EFE6" stroke="#D7CCC8" stroke-width="1" />
+                        ${isLit ? `<path d="M0 0 Q -5 -15 0 -25 Q 5 -15 0 0" fill="orange" class="flame" />` : ''}
+                        ${showSmoke[i] ? `<circle cx="0" cy="-25" r="5" fill="#B0B0B0" opacity="0.7" class="smoke-puff" />` : ''}
+                    </g>
+                `).join('');
+
+                cakeSVGContainer.innerHTML = `
+                    <defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="5" floodColor="#000" floodOpacity="0.2"/></filter></defs>
+                    <g filter="url(#shadow)">
+                        <ellipse cx="150" cy="260" rx="120" ry="25" fill="#FFD700" /><rect x="30" y="258" width="240" height="10" fill="#FFB700" /><ellipse cx="150" cy="268" rx="120" ry="25" fill="#FFD700" opacity="0.5" />
+                        <ellipse cx="150" cy="240" rx="100" ry="20" fill="#6B4F43" /><rect x="50" y="180" width="200" height="60" fill="#6B4F43" /><ellipse cx="150" cy="180" rx="100" ry="20" fill="#8D6E63" />
+                        <ellipse cx="150" cy="170" rx="75" ry="15" fill="#A1887F" /><rect x="75" y="125" width="150" height="45" fill="#A1887F" /><ellipse cx="150" cy="125" rx="75" ry="15" fill="#BCAAA4" />
+                        <g style="transform-origin: 150px 100px; transition: transform 0.5s ease-in-out" transform="${isCut ? 'translateX(40px)' : 'translateX(0)'}">
+                            <ellipse cx="150" cy="115" rx="50" ry="12" fill="#D7CCC8" /><rect x="100" y="85" width="100" height="30" fill="#D7CCC8" /><ellipse cx="150" cy="85" rx="50" ry="12" fill="#EFEBE9" />
+                            ${candlesHTML}
+                        </g>
+                        <g style="transition: opacity 0.5s 0.2s; opacity: ${isCut ? '1' : '0'}">
+                            <path d="M 150 85 L 120 75 L 120 105 L 150 115 Z" fill="#A1887F" />
+                            <path d="M 120 75 L 120 105 L 100 100 L 100 70 Z" fill="#D7CCC8" />
+                            <path d="M 150 85 L 120 75 L 100 70 L 125 80 Z" fill="#EFEBE9" />
+                        </g>
+                        <path d="M50 180 Q 70 200 90 180 T 130 180 T 170 180 T 210 180 T 250 180" fill="#F5EFE6" stroke="#F5EFE6" stroke-width="5" />
+                        <path d="M75 125 Q 90 140 105 125 T 135 125 T 165 125 T 195 125 T 225 125" fill="#F5EFE6" stroke="#F5EFE6" stroke-width="4" />
+                        <path d="M100 85 Q 110 95 120 85 T 140 85 T 160 85 T 180 85 T 200 85" fill="#F5EFE6" stroke="#F5EFE6" stroke-width="3" transform="${isCut ? 'translateX(40px)' : 'translateX(0)'}" style="transition: transform 0.5s ease-in-out" />
+                    </g>
+                `;
+            };
+
+            const handleCakeInteraction = () => {
+                guestbookSection.classList.add('visible');
+            };
+
+            lightCandleBtn.addEventListener('click', () => {
+                if (!isLit) { isLit = true; renderCake(); handleCakeInteraction(); }
+            });
+            blowCandleBtn.addEventListener('click', () => {
+                if (isLit) {
+                    isLit = false;
+                    showSmoke = [true, true, true];
+                    renderCake();
+                    setTimeout(() => { showSmoke = [false, false, false]; renderCake(); }, 2000);
+                    triggerConfetti();
+                    handleCakeInteraction();
+                }
+            });
+            cutCakeBtn.addEventListener('click', () => {
+                isCut = !isCut;
+                renderCake();
+                handleCakeInteraction();
+            });
+            makeWishBtn.addEventListener('click', () => {
+                wishModal.classList.remove('hidden');
+                handleCakeInteraction();
+            });
+            wishMadeBtn.addEventListener('click', () => {
+                wishModal.classList.add('hidden');
+            });
+            renderCake(); // Initial render
+
+            // --- GAMES SECTION LOGIC ---
+            const oracleDisplay = document.getElementById('oracle-display');
+            document.getElementById('oracle-button').addEventListener('click', () => {
+                const newReading = ORACLE_READINGS[Math.floor(Math.random() * ORACLE_READINGS.length)];
+                oracleDisplay.innerHTML = newReading.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            });
+            const analystDisplay = document.getElementById('analyst-display');
+            document.getElementById('analyst-button').addEventListener('click', () => {
+                const percentage = Math.floor(Math.random() * 11) + 90;
+                const fortuneText = FRIENDSHIP_FORTUNES[Math.floor(Math.random() * FRIENDSHIP_FORTUNES.length)];
+                analystDisplay.innerHTML = `
+                    <div class="text-5xl font-extrabold text-pink-600 mb-3">${percentage}%</div>
+                    <div class="text-lg font-semibold text-gray-700">True Friendship Potential Detected!</div>
+                    <div class="mt-2 text-base text-pink-800 italic">${fortuneText.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>
+                `;
+            });
+            // Quiz Logic
+            const quizCardContent = document.getElementById('quiz-card-content');
+            let quizState = { currentQuestionIndex: 0, score: 0, userAnswers: [], textInput: '' };
+            const startQuiz = () => {
+                quizState = { currentQuestionIndex: 0, score: 0, userAnswers: [], textInput: '' };
+                renderQuiz('playing');
+            };
+            const renderQuiz = (gameState) => {
+                if (gameState === 'start') {
+                    quizCardContent.innerHTML = `<div class="p-3 rounded-lg text-sm italic min-h-[70px] flex flex-col justify-center border border-indigo-200 text-center"><button id="start-quiz-button" class="w-full py-2 font-bold bg-indigo-500 text-white rounded-full transition duration-300 shadow-md">Start Quiz!</button></div>`;
+                    document.getElementById('start-quiz-button').addEventListener('click', startQuiz);
+                } else if (gameState === 'playing') {
+                    const q = QUIZ_QUESTIONS[quizState.currentQuestionIndex];
+                    if (q.options) { // Multiple choice
+                        const optionsHTML = q.options.map(opt => `<button class="quiz-option-btn w-full text-left py-1 px-3 bg-indigo-200 text-indigo-800 rounded-md font-semibold hover:bg-indigo-300 transition text-sm" data-answer="${opt}">${opt}</button>`).join('');
+                        quizCardContent.innerHTML = `<div class="p-3 rounded-lg text-sm min-h-[70px] flex flex-col justify-center border border-indigo-200 text-left"><p class="font-bold mb-3">Q${quizState.currentQuestionIndex + 1}: ${q.question}</p><div class="space-y-2">${optionsHTML}</div></div>`;
+                        document.querySelectorAll('.quiz-option-btn').forEach(btn => btn.addEventListener('click', (e) => handleQuizAnswer(e.currentTarget.dataset.answer)));
+                    } else { // Text input
+                        quizCardContent.innerHTML = `<div class="p-3 rounded-lg text-sm min-h-[70px] flex flex-col justify-center border border-indigo-200 text-left"><p class="font-bold mb-3">Q${quizState.currentQuestionIndex + 1}: ${q.question}</p><input type="text" id="quiz-text-input" class="mt-4 w-full p-2 border border-indigo-300 rounded-md text-base" placeholder="Type your rare memory here..."><button id="quiz-finish-button" class="mt-4 w-full py-2 font-bold bg-indigo-500 text-white rounded-full transition duration-300 shadow-md disabled:bg-gray-400" disabled>Finish Quiz 🎉</button></div>`;
+                        const textInputEl = document.getElementById('quiz-text-input');
+                        const finishBtn = document.getElementById('quiz-finish-button');
+                        textInputEl.addEventListener('input', () => { finishBtn.disabled = !textInputEl.value.trim(); });
+                        finishBtn.addEventListener('click', () => { handleQuizAnswer(textInputEl.value); });
+                    }
+                } else if (gameState === 'finished') {
+                    const totalMCQ = QUIZ_QUESTIONS.filter(q => q.options).length;
+                    let message = '', bgColor = '';
+                    if (quizState.score === totalMCQ) { message = `🤯 Perfect Memory! ${quizState.score}/${totalMCQ}.`; bgColor = 'bg-green-200'; }
+                    else if (quizState.score >= (totalMCQ -1)) { message = `😌 Great Job! ${quizState.score}/${totalMCQ}.`; bgColor = 'bg-yellow-200'; }
+                    else { message = `😅 Nice Try! ${quizState.score}/${totalMCQ}.`; bgColor = 'bg-red-200'; }
+                    quizCardContent.innerHTML = `<div class="mt-4 p-4 rounded-lg text-lg font-bold text-center border-indigo-300 ${bgColor} text-indigo-900"><div class="text-xl font-bold mb-4">${message}</div><div class="mt-4 p-3 bg-indigo-100 rounded-lg text-left text-sm font-normal"><p class="font-extrabold mb-2 text-indigo-800">Your Special Memory:</p><p class="italic">${quizState.userAnswers[3] || "No memory typed. 😔"}</p></div><button id="quiz-restart-button" class="mt-4 w-full py-2 font-bold bg-indigo-500 text-white rounded-full transition duration-300 shadow-md">Start Over</button></div>`;
+                    document.getElementById('quiz-restart-button').addEventListener('click', () => renderQuiz('start'));
+                }
+            };
+            const handleQuizAnswer = (answer) => {
+                quizState.userAnswers[quizState.currentQuestionIndex] = answer;
+                if (QUIZ_QUESTIONS[quizState.currentQuestionIndex].options && answer === QUIZ_QUESTIONS[quizState.currentQuestionIndex].answer) { quizState.score++; }
+                if (quizState.currentQuestionIndex + 1 < QUIZ_QUESTIONS.length) { quizState.currentQuestionIndex++; renderQuiz('playing'); }
+                else { renderQuiz('finished'); }
+            };
+            renderQuiz('start');
+
+            // --- MEMORY LANE LOGIC ---
+            const gallery = document.getElementById('memory-lane-gallery');
+            const populateGallery = (selfieImage = null) => {
+                let allImages = [...MEMORY_IMAGES];
+                if (selfieImage) { allImages.push({ src: selfieImage, alt: "A new memory, made today!" }); }
+                gallery.innerHTML = allImages.map((img, index) => `
+                    <div class="relative flex-shrink-0 w-72 h-80 rounded-xl overflow-hidden shadow-lg border-4 border-red-200">
+                        <img class="w-full h-full object-cover ${index === MEMORY_IMAGES.length - 1 && !selfieImage ? 'object-left' : 'object-center'}" src="${img.src}" alt="${img.alt}" onerror="this.onerror=null;this.src='https://placehold.co/400x500/ff7f7f/ffffff?text=IMAGE+ERROR';">
+                        ${selfieImage && index === allImages.length - 1 ? `<div class="absolute top-2 right-2 bg-pink-500 text-white font-bold px-3 py-1 rounded-full text-sm shadow-lg">Today! ✨</div>` : ''}
+                    </div>
+                `).join('');
+            };
+            populateGallery();
+            
+            // --- GUESTBOOK, PHOTOBOOTH, DRAWING PAD LOGIC ---
+            // Guestbook
+            const guestbookForm = document.getElementById('guestbook-form');
+            const guestbookTextarea = document.getElementById('guestbook-textarea');
+            const guestbookDisplay = document.getElementById('guestbook-display');
+            guestbookForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const message = guestbookTextarea.value.trim();
+                if (message) {
+                    guestbookDisplay.innerHTML = `<div class="bg-pink-100 p-4 rounded-lg italic border border-pink-200"><p class="text-gray-800">" ${message} "</p><p class="text-right font-bold text-pink-700 mt-2">- Dheer</p></div>`;
+                }
+            });
+
+            // Photo Booth
+            const photoboothContainer = document.getElementById('photobooth-container');
+            let videoStream = null;
+            const renderPhotoBooth = (state, error = null) => {
+                if (state === 'initial') {
+                    photoboothContainer.innerHTML = `<button id="start-camera-btn" class="w-full py-2 font-bold bg-indigo-500 hover:bg-indigo-600 text-white rounded-full transition duration-300 shadow-md">📸 Take a Birthday Selfie!</button>${error ? `<p class="text-red-500 text-sm mt-2 text-center">${error}</p>` : ''}`;
+                    document.getElementById('start-camera-btn').addEventListener('click', startCamera);
+                } else if (state === 'capturing') {
+                    photoboothContainer.innerHTML = `<div class="flex flex-col items-center gap-4"><video id="video-feed" class="w-full h-auto rounded-lg" autoplay></video><div class="flex gap-2 w-full"><button id="snap-photo-btn" class="flex-grow py-2 font-bold bg-green-500 hover:bg-green-600 text-white rounded-full transition duration-300">Snap Photo</button><button id="stop-camera-btn" class="flex-grow py-2 font-bold bg-red-500 hover:bg-red-600 text-white rounded-full transition duration-300">Cancel</button></div></div><canvas id="photo-canvas" style="display: none;"></canvas>`;
+                    const videoEl = document.getElementById('video-feed');
+                    videoEl.srcObject = videoStream;
+                    document.getElementById('snap-photo-btn').addEventListener('click', takePhoto);
+                    document.getElementById('stop-camera-btn').addEventListener('click', stopCamera);
+                }
+            };
+            const startCamera = async () => {
+                try {
+                    videoStream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    renderPhotoBooth('capturing');
+                } catch (err) {
+                    renderPhotoBooth('initial', "Camera access denied. Please check your browser's permissions.");
+                }
+            };
+            const stopCamera = () => {
+                videoStream?.getTracks().forEach(track => track.stop());
+                videoStream = null;
+                renderPhotoBooth('initial');
+            };
+            const takePhoto = () => {
+                const videoEl = document.getElementById('video-feed');
+                const canvasEl = document.getElementById('photo-canvas');
+                canvasEl.width = videoEl.videoWidth;
+                canvasEl.height = videoEl.videoHeight;
+                canvasEl.getContext('2d').drawImage(videoEl, 0, 0);
+                const dataUrl = canvasEl.toDataURL('image/png');
+                populateGallery(dataUrl);
+                stopCamera();
+            };
+            renderPhotoBooth('initial');
+
+            // Drawing Pad
+            const drawingPadContainer = document.getElementById('drawing-pad-container');
+            const renderDrawingPad = (savedImage = null) => {
+                if (savedImage) {
+                    drawingPadContainer.innerHTML = `<div class="text-center"><p class="font-semibold text-gray-700 mb-2">Your masterpiece:</p><img src="${savedImage}" alt="Dheer's Signature" class="w-full rounded-lg saved-signature-image" /></div>`;
+                } else {
+                    drawingPadContainer.innerHTML = `<p class="text-center text-sm text-gray-600 mb-2">Sign the birthday card!</p><canvas id="drawing-canvas" class="w-full h-40 rounded-lg drawing-canvas"></canvas><div class="flex gap-2 mt-4"><button id="clear-drawing-btn" class="flex-grow py-2 font-bold bg-gray-500 hover:bg-gray-600 text-white rounded-full transition duration-300">Clear</button><button id="save-drawing-btn" class="flex-grow py-2 font-bold bg-green-500 hover:bg-green-600 text-white rounded-full transition duration-300">Save Signature</button></div>`;
+                    setupDrawingCanvas();
+                }
+            };
+            const setupDrawingCanvas = () => {
+                const canvas = document.getElementById('drawing-canvas');
+                const ctx = canvas.getContext('2d');
+                let isDrawing = false;
+                const scale = window.devicePixelRatio;
+                canvas.width = canvas.offsetWidth * scale;
+                canvas.height = canvas.offsetHeight * scale;
+                ctx.scale(scale, scale);
+                ctx.lineCap = 'round'; ctx.strokeStyle = '#1f2937'; ctx.lineWidth = 3;
+
+                const getCoords = (e) => {
+                    const rect = canvas.getBoundingClientRect();
+                    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                    return { x: clientX - rect.left, y: clientY - rect.top };
+                };
+                const start = (e) => { isDrawing = true; draw(e); };
+                const stop = () => { isDrawing = false; ctx.beginPath(); };
+                const draw = (e) => {
+                    if (!isDrawing) return;
+                    e.preventDefault();
+                    const { x, y } = getCoords(e);
+                    ctx.lineTo(x, y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, y);
+                };
+
+                canvas.addEventListener('mousedown', start);
+                canvas.addEventListener('mouseup', stop);
+                canvas.addEventListener('mousemove', draw);
+                canvas.addEventListener('touchstart', start);
+                canvas.addEventListener('touchend', stop);
+                canvas.addEventListener('touchmove', draw);
+
+                document.getElementById('clear-drawing-btn').addEventListener('click', () => { ctx.clearRect(0, 0, canvas.width, canvas.height); });
+                document.getElementById('save-drawing-btn').addEventListener('click', () => { renderDrawingPad(canvas.toDataURL('image/png')); });
+            };
+            renderDrawingPad();
+        });
+    </script>
+</body>
+</html>
